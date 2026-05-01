@@ -34,7 +34,7 @@ $$\mathrm{Performance} = \min\!\bigl(\pi_{\mathrm{peak}},\; \beta_{\mathrm{HBM}}
 >
 > $$S(\alpha, K, \phi) = \frac{1 - \alpha^{K+1}}{(1-\alpha)\,(K\phi + 1)}$$
 >
-> *를 acceptance rate $\alpha$ 와 draft/target cost ratio $\phi$ 의 함수로 분석할 수 있는 것과, Disaggregated Serving (DistServe, Splitwise) 이 prefill 과 decode 를 다른 GPU 로 분리해 SLO 를 보장하는 이유를 정량적으로 설명할 수 있는 것은 다르다.*
+> *를 acceptance rate* $\alpha$ *와 draft/target cost ratio* $\phi$ *의 함수로 분석할 수 있는 것과, Disaggregated Serving (DistServe, Splitwise) 이 prefill 과 decode 를 다른 GPU 로 분리해 SLO 를 보장하는 이유를 정량적으로 설명할 수 있는 것은 다르다.*
 
 <br/>
 
