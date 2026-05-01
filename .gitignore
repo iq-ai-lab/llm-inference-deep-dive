@@ -1,0 +1,311 @@
+# =============================================================================
+# LLM Inference Deep Dive — .gitignore
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── PyTorch / NumPy / 모델 weight ────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+*.gguf
+*.ggml
+
+# Framework cache (PyTorch / HuggingFace / vLLM / TRT-LLM / TGI)
+.torch_cache/
+.hf_cache/
+.vllm_cache/
+.trtllm_cache/
+.tgi_cache/
+.sglang_cache/
+.triton_cache/
+.flash_attn_cache/
+
+# ── HuggingFace cache (Ch1-7 전반에 걸쳐 base model 다운로드) ────────────────
+# LLaMA, Mistral, Qwen, DeepSeek, Phi 등 base model 의 다운로드 캐시
+.cache/huggingface/
+hub/
+models--*/
+datasets_cache/
+transformers_cache/
+hf_models/
+
+# Pretrained / fine-tuned weights / LoRA adapter
+pretrained/
+weights/
+adapters/
+lora_adapters/
+checkpoints/
+
+# ── Quantized model artifacts (Ch7 production 서빙용) ────────────────────────
+# GPTQ / AWQ / NF4 / FP8 후 저장된 모델
+quantized/
+gptq_models/
+awq_models/
+fp8_models/
+*.q4_0
+*.q4_K_M
+*.q5_K_M
+*.q8_0
+
+# ── KV Cache · Attention artifacts (Ch2, Ch4, Ch6) ──────────────────────────
+# KV cache dump, PagedAttention block table, fragmentation 측정 데이터
+kv_cache/
+paged_cache/
+block_tables/
+prefix_cache/
+attention_sinks/
+
+# RoPE / YaRN / LongRoPE 계산 캐시 (Ch6)
+rope_cache/
+position_extrapolation/
+
+# ── Batching / Scheduling 시뮬레이션 (Ch3) ──────────────────────────────────
+# Continuous batching · chunked prefill · disaggregated serving 트레이스
+batching_traces/
+scheduler_logs/
+disaggregated_traces/
+chunk_schedules/
+
+# ── Speculative Decoding artifacts (Ch5) ─────────────────────────────────────
+# Draft model 출력, acceptance log, Medusa/EAGLE/Lookahead 캐시
+drafts/
+acceptance_logs/
+medusa_heads/
+eagle_features/
+lookahead_ngrams/
+verification_traces/
+
+# ── vLLM / TGI / TRT-LLM / SGLang 엔진 산출물 (Ch4, Ch7) ────────────────────
+# 컴파일된 엔진 / 캐시
+.vllm/
+trt_engines/
+*.engine
+*.plan
+sglang_radix/
+tgi_quant_cache/
+
+# ── Long Context 실험 산출물 (Ch6) ──────────────────────────────────────────
+# Ring Attention multi-GPU 트레이스, StreamingLLM 측정
+ring_attention_traces/
+streamingllm_logs/
+long_context_eval/
+
+# ── Benchmarking / Profiling (Ch7) ──────────────────────────────────────────
+# Throughput / TTFT / TPOT / Goodput 측정
+benchmarks/
+profiles/
+nsight/
+locust_results/
+*.qdrep
+*.qdstrm
+*.nsys-rep
+*.ncu-rep
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 시각화·측정 plot (각 챕터)
+# Ch1: Roofline · arithmetic intensity · prefill/decode latency · batch crossover
+# Ch2: KV cache 메모리 scaling · MQA/GQA 비교 · KV quantization error
+# Ch3: Static vs Continuous throughput · chunked prefill TTFT/TPOT · Disaggregated goodput
+# Ch4: PagedAttention fragmentation · prefix sharing · vLLM 4-layer trace
+# Ch5: Acceptance rate vs speedup · Medusa/EAGLE/Lookahead 비교 · best-of-N
+# Ch6: Long context prefill scaling · StreamingLLM perplexity · YaRN 보간 · Ring attention
+# Ch7: vLLM/TGI/TRT-LLM/SGLang 4-시스템 비교 · GPU $/token · TP/PP/EP latency
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+*.webm
+*.webp
+
+# 측정 결과 / 로그 / 체크포인트
+results/
+outputs/
+logs/
+runs/
+wandb/
+mlruns/
+tensorboard/
+tb_logs/
+lightning_logs/
+*.log
+*.csv
+*.tfevents.*
+
+# 재현 실험 산출물 (논문별)
+reproductions/williams2009_roofline/*.npy
+reproductions/shazeer2019_mqa/*.pt
+reproductions/ainslie2023_gqa/*.pt
+reproductions/hooper2024_kvquant/*.pt
+reproductions/yu2022_orca/*.json
+reproductions/agrawal2023_sarathi/*.json
+reproductions/zhong2024_distserve/*.json
+reproductions/patel2024_splitwise/*.json
+reproductions/kwon2023_paged/*.pt
+reproductions/dao2022_flash/*.pt
+reproductions/dao2023_flash2/*.pt
+reproductions/shah2024_flash3/*.pt
+reproductions/liu2024_ring/*.pt
+reproductions/xiao2024_streaming/*.pt
+reproductions/chen2023_pi/*.pt
+reproductions/peng2024_yarn/*.pt
+reproductions/ding2024_longrope/*.pt
+reproductions/leviathan2023_specdec/*.pt
+reproductions/chen2023_specsample/*.pt
+reproductions/cai2024_medusa/*.pt
+reproductions/li2024_eagle/*.pt
+reproductions/fu2024_lookahead/*.pt
+reproductions/zheng2024_sglang/*.json
+
+# ── Hyperparameter sweeps (Ch3 chunked, Ch4 block size, Ch5 K) ──────────────
+sweeps/
+optuna_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Load testing / Production simulation (Ch7) ──────────────────────────────
+locust_traces/
+sharegpt_workloads/
+agent_traces/
+slo_violation_logs/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+# JetBrains (PyCharm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+openai_api_key*
+hf_token*
+wandb_api_key*
+anthropic_api_key*
+
+# ── GPU / CUDA cache ─────────────────────────────────────────────────────────
+.nv_cache/
+.nvidia/
+*.cu.o
+.torch_extensions/
+
+# Flash-Attn / xformers / vLLM / TRT-LLM 컴파일 산출물
+flash_attn_build/
+xformers_build/
+vllm_build/
+trtllm_build/
+
+# ── Compiled extensions / build artifacts ────────────────────────────────────
+*.ninja
+*.ninja_log
+*.ninja_deps
+
+# ── Miscellaneous ────────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.mo
+*.pot
+
+# data/ 디렉토리 (실험용 데이터 보존)
+data/
+datasets/
+raw/
+processed/
+!data/.gitkeep
